@@ -1,6 +1,6 @@
 # Microgrid Solar Forecaster Service
 
-A containerised FastAPI inference service that serves 15-minute solar power forecasts for a rural microgrid energy-management research project.
+A containerised FastAPI inference service that serves solar power predictions at 15-minute data resolution for a rural microgrid energy-management research project.
 
 The service loads a pre-trained scikit-learn `RandomForestRegressor` and exposes a validated HTTP API. It demonstrates the software-engineering path from a trained ML model to a reproducible, testable service: API design, model packaging, Docker, automated tests and GitHub Actions.
 
@@ -11,7 +11,7 @@ The service loads a pre-trained scikit-learn `RandomForestRegressor` and exposes
 | Item | Value |
 |---|---|
 | Prediction target | `Solar power (ALL) [kW]` |
-| Forecast interval | 15 minutes |
+| Data resolution | 15 minutes |
 | Estimator | scikit-learn Random Forest Regressor |
 | Holdout MAE | 0.2594 kW |
 | Holdout R² | 0.6132 |
@@ -167,6 +167,7 @@ The script validates required columns, parses and sorts records by timestamp, re
 - Model predictions are clamped to zero because negative solar generation is not meaningful for this target.
 - The service loads the model once during application startup. A missing or incompatible artifact prevents the application from starting.
 - The service expects one input record per request; it is not currently a batch or streaming API.
+- The training script pairs each row's features with that row's target and does not shift the target forward. Therefore, the 15-minute figure describes the dataset resolution, not a verified 15-minute-ahead forecast horizon. A future-horizon claim requires an explicitly shifted target and time-aware validation.
 
 ## Reproducibility and limitations
 
