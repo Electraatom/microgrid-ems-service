@@ -44,7 +44,7 @@ app = FastAPI(
     title="Microgrid Solar Forecaster API",
     version="1.1.0",
     description=(
-        "Inference service for 15-minute microgrid solar power forecasts. "
+        "Inference service for microgrid solar power predictions at 15-minute data resolution. "
         "The API serves a pre-trained scikit-learn Random Forest model."
     ),
     lifespan=lifespan,
