@@ -69,11 +69,14 @@ def main() -> None:
     df["hour"] = df["Timestamp"].dt.hour
     df["day_of_week"] = df["Timestamp"].dt.dayofweek
 
-    clean_df = df[FEATURE_COLS + [TARGET_COL]].dropna()
-    if len(clean_df) < 5:
+    # Convert model inputs and target to numeric values; discard invalid rows.
+    numeric_cols = FEATURE_COLS + [TARGET_COL]
+    df[numeric_cols] = df[numeric_cols].apply(pd.to_numeric, errors="coerce")
+    clean_df = df[numeric_cols].dropna()
+    if len(clean_df) < 6:
         raise ValueError(
-            "At least five valid timestamped records are required "
-            "for a chronological train/test split."
+            "At least six valid timestamped records are required "
+            "to leave at least two records in the holdout set for R² evaluation."
         )
 
     X = clean_df[FEATURE_COLS]
