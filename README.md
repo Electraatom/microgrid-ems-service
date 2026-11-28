@@ -1,10 +1,10 @@
 # Microgrid Solar Forecaster Service
 
-A containerised FastAPI inference service that serves solar power predictions at 15-minute data resolution for a rural microgrid energy-management research project.
+A containerised FastAPI inference service that predicts solar power from one row of microgrid measurements at 15-minute data resolution. The current model predicts the target associated with the supplied row; it is not yet a validated future-horizon forecasting model.
 
 The service loads a pre-trained scikit-learn `RandomForestRegressor` and exposes a validated HTTP API. It demonstrates the software-engineering path from a trained ML model to a reproducible, testable service: API design, model packaging, Docker, automated tests and GitHub Actions.
 
-> **Scope:** This repository contains the solar forecasting component only. It is not the complete microgrid energy-management system, does not dispatch generators or batteries, and does not represent a field-deployed controller.
+> **Scope:** This repository contains a solar-power prediction component only. It is not the complete microgrid energy-management system, does not dispatch generators or batteries, does not establish a future prediction horizon, and does not represent a field-deployed controller.
 
 ## Results at a glance
 
@@ -20,7 +20,7 @@ The service loads a pre-trained scikit-learn `RandomForestRegressor` and exposes
 | Automated tests | pytest |
 | CI | GitHub Actions |
 
-The reported metrics are from the existing chronological holdout evaluation. They are dataset- and split-specific, not a guarantee of performance on unseen sites or future operating conditions.
+The reported metrics are recorded in the committed model artifact from its chronological holdout evaluation. The source dataset is not included, so this repository's CI cannot independently retrain the model or reproduce those figures. They are dataset- and split-specific, not a guarantee of performance on unseen sites or future operating conditions.
 
 ## Architecture
 
