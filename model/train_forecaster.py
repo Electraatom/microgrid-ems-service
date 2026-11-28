@@ -72,6 +72,7 @@ def main() -> None:
     # Convert model inputs and target to numeric values; discard invalid rows.
     numeric_cols = FEATURE_COLS + [TARGET_COL]
     df[numeric_cols] = df[numeric_cols].apply(pd.to_numeric, errors="coerce")
+    df[numeric_cols] = df[numeric_cols].replace([float("inf"), float("-inf")], float("nan"))
     clean_df = df[numeric_cols].dropna()
     if len(clean_df) < 6:
         raise ValueError(
