@@ -132,7 +132,7 @@ Then open http://localhost:8000/docs.
 
 ## Train the model
 
-The training script expects the source dataset at the repository's parent directory:
+By default, the training script looks for the source dataset at the repository's parent directory:
 
 ```text
 <parent-directory>/
@@ -142,13 +142,21 @@ The training script expects the source dataset at the repository's parent direct
         └── train_forecaster.py
 ```
 
-Run training from the repository root:
+Run training from the repository root with the default dataset location:
 
 ```bash
 python model/train_forecaster.py
 ```
 
-The script performs a chronological 80/20 train/test split without shuffling, trains the Random Forest model, evaluates MAE and R², and writes the model bundle to `model/forecaster_model.joblib`.
+Or provide an explicit dataset and output path:
+
+```bash
+python model/train_forecaster.py \
+  --data /path/to/final_training_dataset_15min.csv \
+  --output model/forecaster_model.joblib
+```
+
+The script validates required columns, parses and sorts records by timestamp, removes incomplete rows, then performs a chronological 80/20 train/test split without shuffling. It trains the Random Forest model, evaluates MAE and R², and writes the model bundle to the requested output path.
 
 **Data availability:** The source CSV is not included in this repository. Obtain and place the dataset at the path above before retraining. The committed model bundle allows inference without the training dataset.
 
