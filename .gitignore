@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# Local training data is not committed to this repository.
+final_training_dataset_15min.csv
